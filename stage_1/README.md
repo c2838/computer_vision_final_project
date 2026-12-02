@@ -2,8 +2,8 @@
 
 本目錄為第 08 組 Stage 1 草稿，尚未完成正式繳交檢查，學號暫不調整。
 
-- 最新修訂報告：stage1_report.pdf；另保留原檔名 PDF，兩份內容相同。
-- Team08_Stage1_review_1.zip 保留原始審閱封裝，其內沒有報告 PDF；正式繳交前須重新封裝。
+- 最新修訂報告：Stage1_研究報告_14頁_詳述版.pdf。
+- Team08_Stage1_review_2.zip 為目前的審閱封裝，內含修訂後的報告 PDF；正式繳交前仍須依教授規格重新命名與檢查。
 - src/、config.json、results/ 及權重取自該審閱封裝。
 - 從本目錄執行程式，資料集另放在 ../FactoryVision_DataSet/STUDENT_PUBLIC/classification，或透過 --data-root 指定。
 - 以下保留原始執行說明；其中舊的本機資料夾名稱僅供歷史參考，執行時請依上述 repo 配置指定資料路徑。
@@ -67,4 +67,4 @@ Measured Public Validation Macro F1: S1-T 0.770984, E1 0.955464, E2 0.948302, E3
 
 ## Submission status
 
-The current `Team08` report and `Team08_Stage1_review.zip` are review copies because the group leader's student ID is missing. The review archive has passed layout, integrity, extracted training smoke, and clean-environment evaluation checks. Group member: 李易軒, 5115056026. Group leader: 高群軒. Add the leader's student ID to the PDF and rerun packaging checks before creating the formal `Team08_Stage1.zip`.
+The current `Team08` report and `Team08_Stage1_review_2.zip` are review copies because the group leader's student ID is missing. The review archive has passed layout, integrity, extracted training smoke, and clean-environment evaluation checks. Group member: 李易軒, 5115056026. Group leader: 高群軒. Add the leader's student ID to the PDF and rerun packaging checks before creating the formal `Team08_Stage1.zip`.
