@@ -1,0 +1,92 @@
+{
+  "original_file_count": 6126,
+  "extension_counts": {
+    ".png": 3060,
+    ".txt": 1533,
+    ".yaml": 1,
+    ".xml": 1530,
+    ".zip": 1,
+    ".pdf": 1
+  },
+  "classification_counts": {
+    "train/crazing": 210,
+    "train/inclusion": 210,
+    "train/patches": 210,
+    "train/pitted_surface": 210,
+    "train/rolled_in_scale": 210,
+    "train/scratches": 210,
+    "validation/crazing": 45,
+    "validation/inclusion": 45,
+    "validation/patches": 45,
+    "validation/pitted_surface": 45,
+    "validation/rolled_in_scale": 45,
+    "validation/scratches": 45
+  },
+  "png_sizes": {
+    "(200, 200)": 3060
+  },
+  "png_modes": {
+    "L": 1530,
+    "RGB": 1530
+  },
+  "detection_box_counts": {
+    "train/crazing": 487,
+    "train/patches": 598,
+    "train/inclusion": 716,
+    "train/pitted_surface": 299,
+    "train/rolled_in_scale": 435,
+    "train/scratches": 389,
+    "validation/crazing": 102,
+    "validation/inclusion": 149,
+    "validation/patches": 152,
+    "validation/pitted_surface": 66,
+    "validation/rolled_in_scale": 93,
+    "validation/scratches": 79
+  },
+  "voc_class_aliases": {
+    "rolled-in_scale -> rolled_in_scale": 528
+  },
+  "cross_task_same_id_different_rgb_pixels": {
+    "train": 1260,
+    "validation": 270
+  },
+  "detection_multi_class_image_counts": {
+    "train": 88,
+    "validation": 16
+  },
+  "train_validation_identical_rgb_pixel_groups": [
+    [
+      "FactoryVision_DataSet/STUDENT_PUBLIC/classification/train/patches/TRN_0504.png",
+      "FactoryVision_DataSet/STUDENT_PUBLIC/classification/validation/patches/VAL_0101.png"
+    ],
+    [
+      "FactoryVision_DataSet/STUDENT_PUBLIC/detection/train/images/TRN_0504.png",
+      "FactoryVision_DataSet/STUDENT_PUBLIC/detection/validation/images/VAL_0101.png"
+    ]
+  ],
+  "zip_file_entries": 6123,
+  "zip_crc_ok": true,
+  "notes": [
+    "train: maximum VOC/YOLO coordinate difference = 0.00000000 pixels",
+    "validation: maximum VOC/YOLO coordinate difference = 0.00000000 pixels"
+  ],
+  "errors": [],
+  "scope": "Every original file was read; every PNG decoded; every VOC and YOLO label parsed; all ZIP file bytes compared. Image semantics were not individually manually reviewed. No training or validation performance evaluation was performed.",
+  "duplicate_classification_file_hash_check": {
+    "algorithm": "SHA-256",
+    "source_archive": "FactoryVision_DataSet.zip (teacher dataset, external to submission)",
+    "images": [
+      {
+        "image_id": "TRN_0504",
+        "original_zip_entry": "STUDENT_PUBLIC/classification/train/patches/TRN_0504.png",
+        "file_sha256": "b0f851cb680c1f9d0a656944df62c16a97820b0cde0a81f2f78a4669df0757dd"
+      },
+      {
+        "image_id": "VAL_0101",
+        "original_zip_entry": "STUDENT_PUBLIC/classification/validation/patches/VAL_0101.png",
+        "file_sha256": "b0f851cb680c1f9d0a656944df62c16a97820b0cde0a81f2f78a4669df0757dd"
+      }
+    ],
+    "identical_file_bytes": true
+  }
+}
