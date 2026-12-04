@@ -1,0 +1,28 @@
+{
+  "run_id": "S1-E2",
+  "dropout": true,
+  "dropout_p": 0.3,
+  "augmentation": false,
+  "augmentation_settings": null,
+  "input_size": [
+    200,
+    200
+  ],
+  "normalization_mean": [
+    0.5
+  ],
+  "normalization_std": [
+    0.5
+  ],
+  "seed": 42,
+  "batch_size": 32,
+  "epochs": 20,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0,
+  "selection": "highest validation Macro F1; earlier epoch on tie",
+  "train_count": 1260,
+  "validation_count": 270,
+  "device": "cuda",
+  "torch_version": "2.9.1+cu130"
+}

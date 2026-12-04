@@ -1,0 +1,41 @@
+{
+  "team_id": "Team08",
+  "stage": 1,
+  "model_name": "ScratchCNN",
+  "input_size": [
+    200,
+    200
+  ],
+  "class_order": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled_in_scale",
+    "scratches"
+  ],
+  "normalization_mean": [
+    0.5
+  ],
+  "normalization_std": [
+    0.5
+  ],
+  "seed": 42,
+  "improvement_methods": {
+    "dropout": {
+      "enabled": true,
+      "p": 0.3,
+      "position": "between 128-unit hidden layer and output layer"
+    },
+    "data_augmentation": {
+      "enabled": false,
+      "horizontal_flip_p": 0,
+      "vertical_flip_p": 0,
+      "rotation_degrees": 0
+    }
+  },
+  "checkpoint_file": "stage1_model.pth",
+  "run_id": "S1-E2",
+  "selected_epoch": 17,
+  "selection": "best validation Macro F1 among E2-E4"
+}
