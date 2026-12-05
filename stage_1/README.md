@@ -36,7 +36,7 @@ checkpoint 檔名為 stage1_model.pth，模型設定記錄於 config.json。
 
 ~~~powershell
 python -m venv .venv
-..venvScriptspython.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 ~~~
 
 依硬體選擇下列其中一組安裝方式。
@@ -44,15 +44,15 @@ python -m venv .venv
 CPU，可供一般驗收機器執行 Validation。
 
 ~~~powershell
-..venvScriptspython.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
-..venvScriptspython.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ~~~
 
 NVIDIA CUDA 13.0，適用於支援此版本的顯示卡與驅動。
 
 ~~~powershell
-..venvScriptspython.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu130
-..venvScriptspython.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu130
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ~~~
 
 requirements.txt 的 torch／torchvision 採公開版本號，允許上述 CPU 或 CUDA 套件滿足相同版本要求。
@@ -88,7 +88,7 @@ Linux 若採 NVIDIA CUDA 13.0，將 CPU 安裝指令的索引換為 https://down
 Windows PowerShell。
 
 ~~~powershell
-..venvScriptspython.exe -m src.evaluate --config config.json --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --output validation_check.json
+.\.venv\Scripts\python.exe -m src.evaluate --config config.json --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --output validation_check.json
 ~~~
 
 Linux / macOS。
@@ -115,8 +115,8 @@ Linux / macOS。
 Windows PowerShell。
 
 ~~~powershell
-..venvScriptspython.exe -m src.train --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --output-root reruns/run_01/results --run all --epochs 20
-..venvScriptspython.exe -m src.evaluate --config reruns/run_01/config.json --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --output reruns/run_01/validation_check.json
+.\.venv\Scripts\python.exe -m src.train --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --output-root reruns/run_01/results --run all --epochs 20
+.\.venv\Scripts\python.exe -m src.evaluate --config reruns/run_01/config.json --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --output reruns/run_01/validation_check.json
 ~~~
 
 Linux / macOS。
