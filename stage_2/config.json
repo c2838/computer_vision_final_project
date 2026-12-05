@@ -1,0 +1,36 @@
+{
+  "team_id": "Team08",
+  "stage": 2,
+  "architecture": "ResNet18",
+  "strategy": "full_finetuning",
+  "pretrained_source": "Torchvision ResNet18_Weights.IMAGENET1K_V1 (https://download.pytorch.org/models/resnet18-f37072fd.pth)",
+  "input_size": 224,
+  "class_order": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled_in_scale",
+    "scratches"
+  ],
+  "normalization_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalization_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "seed": 42,
+  "checkpoint_file": "stage2_model.pth",
+  "best_epoch": 3,
+  "training": {
+    "optimizer": "AdamW",
+    "batch": 16,
+    "epochs": 20,
+    "lr": 0.0003,
+    "weight_decay": 0.0001
+  }
+}

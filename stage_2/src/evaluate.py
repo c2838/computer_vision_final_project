@@ -1,4 +1,4 @@
-"""重載 DenseNet121 checkpoint 並輸出分類指標、混淆矩陣與推論時間。"""
+"""重載 Stage 2 checkpoint 並輸出分類指標、混淆矩陣與推論時間。"""
 
 import argparse
 import csv
@@ -83,7 +83,9 @@ def evaluate(args):
         raise ValueError("checkpoint 的類別順序與題目不符")
     if checkpoint["smoke"] != args.smoke:
         raise ValueError("試跑模型須加 --smoke，正式模型使用完整 Validation")
-    model = build_model(checkpoint["strategy"], pretrained=False)
+    # 原始群軒版本的 checkpoint 未寫 architecture，保留 DenseNet121 相容性。
+    architecture = checkpoint.get("architecture", "DenseNet121")
+    model = build_model(checkpoint["strategy"], pretrained=False, architecture=architecture)
     model.load_state_dict(checkpoint["model"])
     model.to(device)
     dataset = classification_dataset(args.data, "validation", args.smoke)
@@ -92,7 +94,7 @@ def evaluate(args):
     if metrics["samples"] != len(dataset) or abs(metrics["macro_f1"] - checkpoint["macro_f1"]) > 1e-6:
         raise RuntimeError("Validation 筆數或 Macro F1 與訓練紀錄不符，請檢查資料、裝置與套件版本")
     metrics = {**metrics, **time_inference(model, dataset, device),
-               "architecture": "DenseNet121", "strategy": checkpoint["strategy"],
+               "architecture": architecture, "strategy": checkpoint["strategy"],
                "best_epoch": checkpoint["epoch"], "checkpoint_bytes": args.checkpoint.stat().st_size,
                "total_parameters": sum(p.numel() for p in model.parameters()),
                "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad)}

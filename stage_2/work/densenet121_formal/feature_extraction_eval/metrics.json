@@ -1,0 +1,21 @@
+{
+  "samples": 270,
+  "accuracy": 1.0,
+  "macro_precision": 1.0,
+  "macro_recall": 1.0,
+  "macro_f1": 1.0,
+  "loss": 0.10554539296362135,
+  "inference_ms_per_image": 12.79255602043122,
+  "timing_images": 50,
+  "timing_batch": 1,
+  "timing_scope": "model forward and device synchronization, excludes input transfer and preprocessing",
+  "device": "cuda:0",
+  "system": "Windows-11-10.0.26300-SP0",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "architecture": "DenseNet121",
+  "strategy": "feature_extraction",
+  "best_epoch": 9,
+  "checkpoint_bytes": 28448261,
+  "total_parameters": 6960006,
+  "trainable_parameters": 6150
+}
