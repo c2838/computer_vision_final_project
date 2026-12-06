@@ -1,0 +1,20 @@
+{
+  "team_id": "Team08",
+  "stage": 3,
+  "detector": "YOLO11n",
+  "pretrained_source": "Ultralytics YOLO11n COCO (https://docs.ultralytics.com/models/yolo11/)",
+  "input_size": 640,
+  "class_order": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled_in_scale",
+    "scratches"
+  ],
+  "confidence_threshold": 0.3,
+  "nms_iou_threshold": 0.7,
+  "bbox_format": "xyxy_pixel",
+  "seed": 42,
+  "checkpoint_file": "stage3_model.pt"
+}
