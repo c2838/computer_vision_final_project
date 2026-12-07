@@ -1,0 +1,1414 @@
+{
+  "metrics": {
+    "checkpoint_run_id": "S1-E2",
+    "checkpoint_epoch": 17,
+    "validation_loss": 0.14419867749567386,
+    "samples": 270,
+    "accuracy": 0.9481481481481482,
+    "macro_precision": 0.9487698011459386,
+    "macro_recall": 0.9481481481481482,
+    "macro_f1": 0.9483021659987951,
+    "confusion_matrix": [
+      [
+        45,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        41,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        44,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        40,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        0,
+        41
+      ]
+    ]
+  },
+  "predictions": [
+    {
+      "image_id": "VAL_0001",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0002",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0003",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0004",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0005",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0006",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0007",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0008",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0009",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0010",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0011",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0012",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0013",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0014",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0015",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0016",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0017",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0018",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0019",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0020",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0021",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0022",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0023",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0024",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0025",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0026",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0027",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0028",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0029",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0030",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0031",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0032",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0033",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0034",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0035",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0036",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0037",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0038",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0039",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0040",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0041",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0042",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0043",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0044",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0045",
+      "true": 0,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0046",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0047",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0048",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0049",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0050",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0051",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0052",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0053",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0054",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0055",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0056",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0057",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0058",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0059",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0060",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0061",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0062",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0063",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0064",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0065",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0066",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0067",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0068",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0069",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0070",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0071",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0072",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0073",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0074",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0075",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0076",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0077",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0078",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0079",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0080",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0081",
+      "true": 1,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0082",
+      "true": 1,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0083",
+      "true": 1,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0084",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0085",
+      "true": 1,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0086",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0087",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0088",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0089",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0090",
+      "true": 1,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0091",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0092",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0093",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0094",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0095",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0096",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0097",
+      "true": 2,
+      "pred": 0
+    },
+    {
+      "image_id": "VAL_0098",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0099",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0100",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0101",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0102",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0103",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0104",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0105",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0106",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0107",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0108",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0109",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0110",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0111",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0112",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0113",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0114",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0115",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0116",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0117",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0118",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0119",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0120",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0121",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0122",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0123",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0124",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0125",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0126",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0127",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0128",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0129",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0130",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0131",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0132",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0133",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0134",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0135",
+      "true": 2,
+      "pred": 2
+    },
+    {
+      "image_id": "VAL_0136",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0137",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0138",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0139",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0140",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0141",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0142",
+      "true": 3,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0143",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0144",
+      "true": 3,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0145",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0146",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0147",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0148",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0149",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0150",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0151",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0152",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0153",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0154",
+      "true": 3,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0155",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0156",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0157",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0158",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0159",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0160",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0161",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0162",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0163",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0164",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0165",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0166",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0167",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0168",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0169",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0170",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0171",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0172",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0173",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0174",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0175",
+      "true": 3,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0176",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0177",
+      "true": 3,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0178",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0179",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0180",
+      "true": 3,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0181",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0182",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0183",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0184",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0185",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0186",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0187",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0188",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0189",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0190",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0191",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0192",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0193",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0194",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0195",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0196",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0197",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0198",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0199",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0200",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0201",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0202",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0203",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0204",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0205",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0206",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0207",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0208",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0209",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0210",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0211",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0212",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0213",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0214",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0215",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0216",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0217",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0218",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0219",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0220",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0221",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0222",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0223",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0224",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0225",
+      "true": 4,
+      "pred": 4
+    },
+    {
+      "image_id": "VAL_0226",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0227",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0228",
+      "true": 5,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0229",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0230",
+      "true": 5,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0231",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0232",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0233",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0234",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0235",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0236",
+      "true": 5,
+      "pred": 3
+    },
+    {
+      "image_id": "VAL_0237",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0238",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0239",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0240",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0241",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0242",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0243",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0244",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0245",
+      "true": 5,
+      "pred": 1
+    },
+    {
+      "image_id": "VAL_0246",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0247",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0248",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0249",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0250",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0251",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0252",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0253",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0254",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0255",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0256",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0257",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0258",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0259",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0260",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0261",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0262",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0263",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0264",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0265",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0266",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0267",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0268",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0269",
+      "true": 5,
+      "pred": 5
+    },
+    {
+      "image_id": "VAL_0270",
+      "true": 5,
+      "pred": 5
+    }
+  ]
+}
