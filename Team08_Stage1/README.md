@@ -1,5 +1,10 @@
 # FactoryVision Stage 1 — Team08
 
+## 組員
+
+- 高群軒（5115056028）
+- 李易軒（5115056026）
+
 ## 最終模型
 
 最終模型名稱為自建 ScratchCNN，採用 Dropout（p=0.3），選用 S1-E2 第 17 輪權重。
