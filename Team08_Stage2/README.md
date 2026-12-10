@@ -8,7 +8,7 @@
 - 根目錄權重：`stage2_model.pth`；`config.json` 與該 checkpoint 一致。
 - 預訓練：Torchvision `ResNet18_Weights.IMAGENET1K_V1`，https://download.pytorch.org/models/resnet18-f37072fd.pth 。評估提交權重不需下載預訓練模型；重新訓練首次需要網路下載。
 - 完整 Validation：270 張，Accuracy / Macro Precision / Macro Recall / Macro F1 均為 1.0000。
-- 必要檔案：`stage2_report.pdf`、`stage2_model.pth`、`config.json`、`requirements.txt`、`README.md`、`src/`。另附 `tests/` 及 `work/resnet18_formal/`、`work/densenet121_formal/` 四組正式證據。
+- 必要檔案：`stage2_report.pdf`、`stage2_model.pth`、`config.json`、`requirements.txt`、`README.md`、`src/`。四組實驗的設定、數值與圖表彙整於報告，未附開發用測試與原始實驗紀錄。
 - 提交包不包含已安裝的 Python 環境、資料集、下載快取或試跑結果。
 
 ## 2. 建立乾淨環境
@@ -85,13 +85,7 @@ python src/evaluate.py --data data/STUDENT_PUBLIC/classification --checkpoint st
 
 共同設定：seed 42、batch 16、20 epochs、AdamW、lr 0.0003、weight_decay 0.0001。每組重新載入 ImageNet 主幹並初始化分類頭；驗證集不參與梯度更新。無額外增強、scheduler、early stopping。以最高 Validation Macro F1 選模，同分保留較早 epoch。凍結主幹時亦凍結主幹 BatchNorm 統計量。
 
-先檢查模型行為（無需下載權重）：
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-下列命令在啟用的任一 shell 均可執行。CPU 可用但正式訓練較耗時；有加速裝置時可一致調整四組的 `--device`。新結果放在 `reruns/`，不覆寫原始正式成果。每條命令成功後再執行下一條。
+下列命令在啟用的任一 shell 均可執行。CPU 可用但正式訓練較耗時；有加速裝置時可一致調整四組的 `--device`。新結果放在 `reruns/`，與提交的模型及設定分開保存。每條命令成功後再執行下一條。
 
 ```sh
 python src/train.py --data data/STUDENT_PUBLIC/classification --architecture ResNet18 --strategy feature_extraction --out reruns/S2-E1_train --device cpu --seed 42 --batch 16 --epochs 20 --lr 0.0003 --weight-decay 0.0001 --shared-settings-confirmed
@@ -123,6 +117,6 @@ DenseNet121 試跑改用 `--architecture DenseNet121`，驗證 checkpoint 名改
 | S2-E3 | DenseNet121／凍結主幹 | 9 | 1.0000000 | 1.0000000 |
 | S2-E4 | DenseNet121／全模型微調 | 1 | 1.0000000 | 1.0000000 |
 
-各組有 training.json、history.csv、strategy_checks.json、checkpoint、curves.png、metrics.json、confusion_matrix.csv、confusion_matrix.png。訓練／驗證日誌、環境盤點及四組彙整提供回查證據。
+四組正式實驗的比較、訓練曲線與混淆矩陣詳見 stage2_report.pdf。提交包保留最終權重與設定；重新執行前述訓練及驗證命令，可在指定輸出目錄產生新的紀錄與圖表。
 
-報告原始 GPU 計時使用 RTX 5090，屬實驗條件而非執行要求。batch 1、同裝置、相同前 50 張驗證圖，暖機 5 次後只量 forward 與裝置同步，排除前處理與輸入傳輸。若更換裝置，應在同裝置重測四組，不直接混用 CPU／GPU 時間。實際 build 與裝置資訊保留在原始實驗 JSON，不作為安裝限制。
+報告原始 GPU 計時使用 RTX 5090，屬實驗條件而非執行要求。batch 1、同裝置、相同前 50 張驗證圖，暖機 5 次後只量 forward 與裝置同步，排除前處理與輸入傳輸。若更換裝置，應在同裝置重測四組，不直接混用 CPU／GPU 時間。上述硬體條件僅用於說明報告中的歷史量測，不作為安裝限制。
