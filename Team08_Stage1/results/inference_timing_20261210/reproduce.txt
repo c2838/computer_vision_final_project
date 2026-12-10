@@ -1,0 +1,11 @@
+Optional historical timing reproduction; start at the extracted Team08_Stage1 root.
+Create a NEW .venv-timing and follow README.md for requirements-timing.txt and historical build checks.
+Do not use the general requirements.txt environment for this timing script.
+
+Windows PowerShell:
+.\.venv-timing\Scripts\python.exe -B -m src.benchmark_inference --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --s2-evaluate results/inference_timing_20261210/s2_evaluate_reference.py --s2-metrics results/inference_timing_20261210/s2_reference_metrics.json --s2-manifest results/inference_timing_20261210/s2_run_manifest.json --out results/inference_timing_recheck_01
+
+Linux shell (not validated):
+.venv-timing/bin/python -B -m src.benchmark_inference --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --s2-evaluate results/inference_timing_20261210/s2_evaluate_reference.py --s2-metrics results/inference_timing_20261210/s2_reference_metrics.json --s2-manifest results/inference_timing_20261210/s2_run_manifest.json --out results/inference_timing_recheck_01
+
+Output directory must not exist. Original metrics.json and per_image_times.csv are preserved.

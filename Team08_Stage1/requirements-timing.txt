@@ -1,0 +1,6 @@
+# Independent optional timing environment; do not combine with requirements.txt.
+# Public versions only. Historical CUDA build and hardware checks are documented in README.md.
+torch==2.15.0
+torchvision==0.29.2
+Pillow==13.0.0
+tzdata==2026.6

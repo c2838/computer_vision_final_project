@@ -35,58 +35,35 @@ checkpoint 檔名為 stage1_model.pth，模型設定記錄於 config.json。
 資料位於其他位置時，請將 --data-root 後面的路徑替換為實際 classification 目錄，含空格的路徑需用引號包住。
 程式要求六類各 210 張訓練影像與 45 張驗證影像，合計 1,260／270 張。
 
-## Windows PowerShell 安裝
+## 安裝與建立全新環境
 
-建立獨立虛擬環境，以下直接呼叫其中的 Python。
+在新解壓的 `Team08_Stage1/` 建立獨立環境；以下範例不依賴作者電腦上的環境、快取或顯示卡。使用 Python 3.12，安裝時須能連接套件來源。
+
+Windows PowerShell：
 
 ~~~powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 ~~~
 
-依硬體選擇下列其中一組安裝方式。
-
-CPU，可供一般驗收機器執行 Validation。
-
 ~~~powershell
-.\.venv\Scripts\python.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ~~~
 
-NVIDIA CUDA 13.0，適用於支援此版本的顯示卡與驅動。
-
-~~~powershell
-.\.venv\Scripts\python.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu130
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-~~~
-
-requirements.txt 的 torch／torchvision 採公開版本號，允許上述 CPU 或 CUDA 套件滿足相同版本要求。
-程式自動選擇可用的 CUDA，否則使用 CPU。
-
-## Linux / macOS 安裝
-
-以下為 CPU 驗收流程。macOS 使用預設 PyPI 套件，Linux 使用官方 CPU 索引。
+Linux / macOS shell：
 
 ~~~sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 ~~~
 
-Linux 安裝。
-
-~~~sh
-.venv/bin/python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
-.venv/bin/python -m pip install -r requirements.txt
-~~~
-
-macOS 安裝。
-
 ~~~sh
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
 ~~~
 
-Linux 若採 NVIDIA CUDA 13.0，將 CPU 安裝指令的索引換為 https://download.pytorch.org/whl/cu130。
-平台與套件選擇依官方說明 https://pytorch.org/get-started/previous-versions/ 。
+`requirements.txt` 使用公開版本號，未限定 GPU 或特定 CUDA build。只需要 CPU 或需要其他加速裝置時，依 PyTorch 官方安裝選擇器 https://pytorch.org/get-started/locally/ 挑選與平台及本檔版本相容的安裝方式，再執行其餘依賴安裝與 `pip check`。程式自動選擇可用的 CUDA，否則使用 CPU；完整 Validation 不要求 GPU。
 
 ## Validation
 
@@ -160,8 +137,77 @@ results/final_validation.json 為交付權重的重新驗證結果。報告為�
 
 ## 環境紀錄與驗證範圍
 
-原始訓練使用 Windows、Python 3.12.14、PyTorch 2.9.1+cu130、torchvision 0.24.1+cu130 及 NVIDIA GeForce RTX 5090。
-其餘直接依賴版本保留於 requirements.txt。不同硬體與套件建置可能造成浮點結果及重新訓練結果差異。
-CPU、Linux 與 macOS 的安裝指令依官方套件發布方式提供。此版尚未完成這些平台從網路下載套件的全新安裝驗證。
+原始實驗在 Python 3.12 上完成，一般訓練與分類驗證依賴版本記錄於 requirements.txt；推論計時使用另一套環境，詳見下節。不同硬體與套件建置可能造成浮點結果及重新訓練結果差異。
 
-2026-12-04 本機驗證紀錄：將正式 ZIP 解壓至新的 Team08_Stage1/，依上列相鄰資料目錄布局執行 Validation。使用已有的獨立 Windows 驗證環境（Python 3.12.14、PyTorch 2.9.1+cu130、torchvision 0.24.1+cu130），訓練入口 --help 可執行，270 張影像的全部指標與逐張預測均與 results/final_validation.json 一致。此檢查沿用已有套件環境，尚未重新下載套件建立全新環境，也未重跑完整訓練。
+正式檔案的 270 張驗證影像指標與逐張預測記錄於 results/final_validation.json。先前的結果核對不等於上述從網路安裝依賴的全新環境驗證，也不等於重跑全部訓練；CPU、Linux、macOS 的新環境安裝與完整重新訓練仍須由使用者按實際平台執行。
+
+## 正式權重的單張推論計時結果
+
+S1-E2 第 17 輪正式權重的平均單張推論時間為 **0.421178 ms／張**（可寫為 0.42 ms／張）。
+報告共 14 頁，單張推論時間與計時摘要已整合於第 13 頁「6. 結論與部署評估」。完整環境與重現指令見本 README 及 results/inference_timing_20261210/，不另列附錄。
+原始 50 筆時間、影像順序與 SHA-256 存於 results/inference_timing_20261210/metrics.json 與 per_image_times.csv。
+計時：同 S2 列舉順序的前 50 張驗證影像，batch 1、首張暖機 5 次；只計 forward 與 GPU 同步，排除前處理與輸入傳輸。
+S2 對照仍引用既有 2.033664 ms／張，本次修訂未執行訓練、分類評估或計時。
+
+### 一般驗證與計時重現使用不同環境
+
+| 用途 | 依賴檔 | 裝置要求 |
+| --- | --- | --- |
+| S1 訓練、分類 Validation | requirements.txt：torch 2.9.1、torchvision 0.24.1 等 | 可使用 CPU；不要求 Windows、CUDA 或 GPU |
+| 選用：原計時條件重現 | requirements-timing.txt：torch 2.15.0、torchvision 0.29.2、Pillow 13.0.0、tzdata 2026.6 | 原計時程式會檢查 RTX 5090 與歷史框架 build |
+
+兩份依賴檔為獨立環境，**不要在同一個環境依序安裝兩份檔案**。不需要重現 GPU 計時時，只使用前面的 requirements.txt、.venv 與 src.evaluate 即可。
+依賴檔僅使用公開版本號，未固定作業系統、私人 wheel、CUDA build 或作者本機環境。
+
+歷史計時環境實際為 Windows 11、Python 3.12.14、RTX 5090、PyTorch 2.15.0+cu132、Torchvision 0.29.2+cu132、CUDA 13.2。
+這是量測來源紀錄，不是一般 S1 安裝限制。計時程式保留原始嚴格檢查：沒有 CUDA／RTX 5090，或框架 build 與 s2_run_manifest.json 不同時，會拒絕執行，避免將不同條件的新結果誤當原對照。
+安裝公開版本號並不保證取得相同 CUDA build。若要選用此重現流程，請先依 PyTorch 官方安裝選擇器 https://pytorch.org/get-started/locally/ ，在下列新建計時環境中安裝與歷史紀錄相同的 CUDA 框架 build，再安裝 requirements-timing.txt。
+官方來源若不提供相符版本／build，該條件即無法重現；仍可執行一般 CPU Validation，也可直接查閱隨包保留的原始計時證據。不得把 CPU 或其他 GPU 的數字當作 RTX 5090 對照。
+
+### 選用計時環境：從解壓後根目錄建立
+
+以下僅供未來重現。本次修訂沒有執行這些安裝或計時步驟。
+資料集位置沿用前面的相對路徑；如有空格，請將 --data-root 後的路徑加上引號。
+
+Windows PowerShell：
+
+```powershell
+python -m venv .venv-timing
+.\.venv-timing\Scripts\python.exe -m pip install --upgrade pip
+```
+
+完成上段所述的相符框架安裝後：
+
+```powershell
+.\.venv-timing\Scripts\python.exe -m pip install -r requirements-timing.txt
+.\.venv-timing\Scripts\python.exe -m pip check
+.\.venv-timing\Scripts\python.exe -c "import torch, torchvision; print(torch.__version__, torchvision.__version__); print('CUDA available:', torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU only')"
+.\.venv-timing\Scripts\python.exe -B -m src.benchmark_inference --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --s2-evaluate results/inference_timing_20261210/s2_evaluate_reference.py --s2-metrics results/inference_timing_20261210/s2_reference_metrics.json --s2-manifest results/inference_timing_20261210/s2_run_manifest.json --out results/inference_timing_recheck_01
+```
+
+Linux shell（相同 GPU 條件下的執行範例；不是已驗證平台）：
+
+```sh
+python3.12 -m venv .venv-timing
+.venv-timing/bin/python -m pip install --upgrade pip
+```
+
+完成上段所述的相符框架安裝後：
+
+```sh
+.venv-timing/bin/python -m pip install -r requirements-timing.txt
+.venv-timing/bin/python -m pip check
+.venv-timing/bin/python -c "import torch, torchvision; print(torch.__version__, torchvision.__version__); print('CUDA available:', torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU only')"
+.venv-timing/bin/python -B -m src.benchmark_inference --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --s2-evaluate results/inference_timing_20261210/s2_evaluate_reference.py --s2-metrics results/inference_timing_20261210/s2_reference_metrics.json --s2-manifest results/inference_timing_20261210/s2_run_manifest.json --out results/inference_timing_recheck_01
+```
+
+計時前應確認版本輸出為歷史紀錄的兩個 build，且裝置為 NVIDIA GeForce RTX 5090。
+macOS 可依前文執行一般 Validation，但本 RTX 5090／CUDA 計時重現不適用。
+輸出目錄必須尚未存在，再次重現請改為 recheck_02 等新名稱，保留原始結果。
+本補充採 float32、eval、inference_mode，沒有重新訓練。延遲會受執行狀態影響，無法保證重跑得到完全相同的時間。
+歷史 S2 紀錄未完整保存所有後端旗標，因此不宣稱全部旗標均已歷史核對。
+
+### 驗證範圍
+
+本版只修訂提交文件與新增獨立計時依賴檔，保留原始模型、分類結果、50 筆計時、計時程式與 S2 來源副本。
+已進行封包、雜湊、依賴及指令靜態核對；未進行全新環境的網路安裝、重新訓練或重新計時，不宣稱已完成該類實測。
