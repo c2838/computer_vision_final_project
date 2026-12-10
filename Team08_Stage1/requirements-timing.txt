@@ -1,0 +1,3 @@
+# Portable timing environment; public versions inherited from the general dependencies.
+-r requirements.txt
+tzdata==2026.6

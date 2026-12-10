@@ -1,0 +1,10 @@
+Run from the extracted Team08_Stage1 root using a NEW environment installed from requirements-timing.txt.
+CPU is the default; no RTX model or CUDA build requirement.
+
+Windows PowerShell:
+.\.venv-timing\Scripts\python.exe -B -m src.benchmark_inference --device cpu --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --s2-evaluate results/inference_timing_20261210/s2_evaluate_reference.py --s2-metrics results/inference_timing_20261210/s2_reference_metrics.json --s2-manifest results/inference_timing_20261210/s2_run_manifest.json --out results/inference_timing_recheck_01
+
+Linux / macOS:
+.venv-timing/bin/python -B -m src.benchmark_inference --device cpu --data-root ../FactoryVision_DataSet/STUDENT_PUBLIC/classification --s2-evaluate results/inference_timing_20261210/s2_evaluate_reference.py --s2-metrics results/inference_timing_20261210/s2_reference_metrics.json --s2-manifest results/inference_timing_20261210/s2_run_manifest.json --out results/inference_timing_recheck_01
+
+Use a new output directory. --device auto/cuda:0/mps are optional. Different environments produce separate results; do not replace the historical measurement or directly compare their speed with historical S2.
