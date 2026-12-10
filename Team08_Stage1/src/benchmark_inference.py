@@ -30,13 +30,41 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def resolve_device(requested):
+    if requested == 'auto':
+        if torch.cuda.is_available():
+            requested = 'cuda:0'
+        elif hasattr(torch.backends, 'mps') and torch.backends.mps.is_available():
+            requested = 'mps'
+        else:
+            requested = 'cpu'
+    if requested.startswith('cuda') and not torch.cuda.is_available():
+        raise ValueError('CUDA is unavailable; use --device cpu or --device auto')
+    if requested == 'mps' and not (hasattr(torch.backends, 'mps') and torch.backends.mps.is_available()):
+        raise ValueError('MPS is unavailable; use --device cpu or --device auto')
+    return torch.device(requested)
+
+
+def environment_differences(actual, historical):
+    return {key: {'actual': actual.get(key), 'historical': value}
+            for key, value in historical.items() if actual.get(key) != value}
+
+
+def get_nvidia_smi():
+    try:
+        return subprocess.check_output(['nvidia-smi'], text=True, encoding='utf-8', timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-root', type=Path, required=True)
     parser.add_argument('--s2-evaluate', type=Path, required=True)
     parser.add_argument('--s2-metrics', type=Path, required=True)
     parser.add_argument('--s2-manifest', type=Path, required=True)
-    parser.add_argument('--out', type=Path, default=Path('results/inference_timing_20261210'))
+    parser.add_argument('--device', default='cpu', help='cpu (default), auto, cuda:0, or mps; no GPU model/build restriction')
+    parser.add_argument('--out', type=Path, default=Path('results/inference_timing_recheck'))
     args = parser.parse_args()
     if args.out.exists():
         raise FileExistsError(args.out)
@@ -46,11 +74,8 @@ def main():
     config = json.loads((root / 'config.json').read_text(encoding='utf-8'))
     s2_metrics = json.loads(args.s2_metrics.read_text(encoding='utf-8'))
     s2_manifest = json.loads(args.s2_manifest.read_text(encoding='utf-8'))
-    assert torch.cuda.is_available(), 'CUDA is required; no CPU fallback'
-    device = torch.device('cuda:0')
-    assert torch.cuda.get_device_name(device) == s2_metrics['hardware'] == 'NVIDIA GeForce RTX 5090'
-    assert torch.__version__ == s2_manifest['packages']['torch']
-    assert torchvision.__version__ == s2_manifest['packages']['torchvision']
+    device = resolve_device(args.device)
+    historical_record = json.loads((root / 'results/inference_timing_20261210/metrics.json').read_text(encoding='utf-8'))
     dataset = ClassificationData(args.data_root, 'validation', augment=False)
     # ImageFolder is exactly the sample-discovery mechanism used by S2.
     s2_dataset = ImageFolder(args.data_root / 'validation')
@@ -112,8 +137,19 @@ def main():
         's2_manifest_sha256': sha256(args.s2_manifest),
         's2_metrics_sha256': sha256(args.s2_metrics),
         'notes': 'One 50-image measurement; no retraining. Not end-to-end latency; S2 reference is historical, not same-session.',
-        'nvidia_smi': subprocess.check_output(['nvidia-smi'], text=True, encoding='utf-8'),
+        'nvidia_smi': get_nvidia_smi() if device.type == 'cuda' else None,
     })
+    fields = ('device', 'hardware', 'system', 'torch', 'torchvision', 'cuda')
+    historical_environment = {key: historical_record.get(key) for key in fields}
+    differences = environment_differences(result, historical_environment)
+    result['historical_environment'] = historical_environment
+    result['historical_environment_differences'] = differences
+    result['matches_recorded_environment_fields'] = not differences
+    result['comparison_note'] = ('This is a NEW result; preserve the original 2026-12-10 measurement. '
+        'Different environments must not be used for a direct historical S1/S2 speed comparison. '
+        'Matching recorded fields alone does not prove equivalent runtime conditions.')
+    if differences:
+        print('Environment differs from the historical measurement; saving a separate result, not a direct speed comparison.', file=sys.stderr)
     args.out.mkdir(parents=True)
     (args.out / 'metrics.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     with (args.out / 'per_image_times.csv').open('w', newline='', encoding='utf-8') as f:
